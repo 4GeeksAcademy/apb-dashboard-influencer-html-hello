@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172029">
+    <title>Panel de influencer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body class="min-h-screen bg-[#f5f6f7] font-['DM_Sans',sans-serif] text-[#20272a] antialiased">
+    <a href="#contenido" class="sr-only z-50 rounded bg-white px-4 py-2 focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Saltar al contenido</a>
+    <div class="min-h-screen lg:flex">
+      <aside class="bg-[#172029] text-white lg:fixed lg:inset-y-0 lg:w-60">
+        <div class="flex items-center gap-3 px-5 py-5 lg:px-7 lg:py-8">
+          <span aria-hidden="true" class="grid h-10 w-10 place-items-center rounded-md bg-[#e99a83] font-['Manrope',sans-serif] text-lg font-extrabold text-[#172029]">M</span>
+          <div><p class="font-['Manrope',sans-serif] text-base font-bold">MI ESTUDIO</p><p class="text-xs text-stone-400">Panel de creadora</p></div>
+        </div>
+        <nav aria-label="Secciones del panel" class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:px-4">
+          <a class="whitespace-nowrap rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#resumen">Resumen</a>
+          <a class="whitespace-nowrap rounded-md px-4 py-3 text-sm text-stone-300 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#drivers">Rendimiento</a>
+          <a class="whitespace-nowrap rounded-md px-4 py-3 text-sm text-stone-300 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#operaciones">Operaciones</a>
+        </nav>
+        <div class="hidden border-t border-white/10 px-7 py-6 lg:block"><span class="inline-block h-2 w-2 rounded-full bg-[#a8d5c1]"></span><span class="ml-2 text-xs text-stone-400">Vista de demostración</span></div>
+      </aside>
+
+      <main id="contenido" class="min-w-0 flex-1 lg:ml-60">
+        <div class="mx-auto max-w-[1500px] px-4 pb-16 pt-7 sm:px-7 lg:px-10 lg:pt-10">
+          <header class="flex flex-wrap items-start justify-between gap-4">
+            <div><p class="text-xs font-bold uppercase text-[#b05d4b]">Tu actividad, en perspectiva</p><h1 class="mt-2 font-['Manrope',sans-serif] text-2xl font-extrabold text-[#182124] sm:text-3xl">Panel de rendimiento</h1><p class="mt-2 text-sm text-stone-500">Una visión de tu contenido y tus resultados.</p></div>
+            <span class="rounded-sm border border-[#dfcbb5] bg-[#fff9f0] px-3 py-2 text-xs font-bold text-[#805c3d]">DATOS SIMULADOS</span>
+          </header>
+
+          <form id="filters" class="mt-8 grid gap-3 border-y border-stone-200 py-5 sm:grid-cols-2 xl:grid-cols-[repeat(4,minmax(0,1fr))_auto]" aria-label="Filtros globales">
+            <label class="text-xs font-semibold text-stone-600">Desde<input id="start" name="start" type="date" min="2026-08-01" max="2026-11-30" required class="mt-1.5 block h-10 w-full rounded border border-stone-300 bg-white px-3 text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b05d4b]"></label>
+            <label class="text-xs font-semibold text-stone-600">Hasta<input id="end" name="end" type="date" min="2026-08-01" max="2026-11-30" required class="mt-1.5 block h-10 w-full rounded border border-stone-300 bg-white px-3 text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b05d4b]"></label>
+            <label class="text-xs font-semibold text-stone-600">Plataforma<select id="platform" name="platform" class="mt-1.5 block h-10 w-full rounded border border-stone-300 bg-white px-3 text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b05d4b]"><option value="all">Todas las plataformas</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option></select></label>
+            <label class="text-xs font-semibold text-stone-600">Producto<select id="product" name="product" class="mt-1.5 block h-10 w-full rounded border border-stone-300 bg-white px-3 text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b05d4b]"><option value="all">Todos los productos</option><option value="a">Producto A</option><option value="b">Producto B</option><option value="c">Producto C</option></select></label>
+            <button type="reset" class="h-10 self-end rounded border border-stone-300 bg-white px-4 text-sm font-semibold text-stone-700 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b05d4b]">Restablecer</button>
+          </form>
+          <p id="filter-error" role="alert" class="mt-2 hidden text-sm text-red-700">Selecciona un periodo válido dentro de los datos disponibles.</p>
+          <p id="period-label" class="mt-4 text-xs text-stone-500" aria-live="polite"></p>
+
+          <section id="resumen" class="mt-8 scroll-mt-6" aria-labelledby="summary-title"><div class="flex items-end justify-between gap-4"><div><p class="text-xs font-bold uppercase text-[#b05d4b]">01 / Resumen</p><h2 id="summary-title" class="mt-1 font-['Manrope',sans-serif] text-xl font-bold">Tus resultados</h2></div><p class="hidden text-xs text-stone-500 sm:block">Actualizados según los filtros</p></div><div id="highlights" class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"></div><div id="kpi-groups" class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div></section>
+
+          <section id="drivers" class="mt-12 scroll-mt-6" aria-labelledby="drivers-title"><p class="text-xs font-bold uppercase text-[#b05d4b]">02 / Análisis</p><h2 id="drivers-title" class="mt-1 font-['Manrope',sans-serif] text-xl font-bold">Qué impulsa tus resultados</h2><div id="driver-content" class="mt-5 grid gap-4 xl:grid-cols-2"></div></section>
+
+          <section id="operaciones" class="mt-12 scroll-mt-6" aria-labelledby="operations-title"><p class="text-xs font-bold uppercase text-[#b05d4b]">03 / Detalle</p><h2 id="operations-title" class="mt-1 font-['Manrope',sans-serif] text-xl font-bold">Operaciones</h2><div id="operations-content" class="mt-5 space-y-4"></div>
+            <div class="mt-4 rounded-md border border-stone-200 bg-white p-5 sm:p-6"><div class="flex flex-wrap items-end justify-between gap-4"><div><h3 class="font-['Manrope',sans-serif] text-base font-bold">Explorar resultados</h3><p class="mt-1 text-xs text-stone-500">Orden y criterios según el listado seleccionado.</p></div><div class="flex flex-wrap gap-3"><label class="text-xs font-semibold text-stone-600">Listado<select id="ranking-type" class="mt-1 block h-10 rounded border border-stone-300 bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-[#b05d4b]"><option value="products">Top productos</option><option value="platforms">Top plataformas</option><option value="campaigns">Top campañas</option><option value="opportunities">Oportunidades de mejora</option></select></label><label class="text-xs font-semibold text-stone-600">Buscar<input id="ranking-search" type="search" placeholder="Filtrar por nombre" class="mt-1 block h-10 rounded border border-stone-300 px-3 text-sm focus-visible:outline-2 focus-visible:outline-[#b05d4b]"></label></div></div><div id="ranking-content" class="mt-5" aria-live="polite"></div></div>
+          </section>
+          <footer class="mt-10 border-t border-stone-200 pt-5 text-xs leading-5 text-stone-500">Datos de demostración. Las audiencias simuladas no se solapan entre registros. Las suscripciones y costes son ficticios. Tailwind CSS se carga desde un CDN y requiere conexión.</footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
